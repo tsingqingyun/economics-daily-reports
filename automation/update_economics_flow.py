@@ -112,7 +112,11 @@ def fetch(url: str, timeout: int = 25) -> bytes:
         return response.read()
 
 
+import http.client
+
+
 FETCH_ERRORS = (
+    http.client.IncompleteRead,
     urllib.error.URLError,
     TimeoutError,
     OSError,
